@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>انجز تصميمك — تصميم جرافيك ومونتاج فيديو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================================================
+     ⚙️ عدّل رقم الواتساب هنا مرة واحدة، وهيتحدث في كل زراير الصفحة
+     =================================================== -->
+<script>
+  const WHATSAPP_NUMBER = "201000000000"; // ← غيّر الرقم ده برقمك (بدون + وبدون أصفار في البداية)
+</script>
+
+<!-- ===== Splash / Intro screen (AR + EN) ===== -->
+<div class="splash" id="splash">
+  <div class="splash-inner">
+    <label class="logo-upload" title="اضغط لتغيير اللوجو">
+      <img id="splashLogoImg" class="logo-img hidden" alt="اللوجو">
+      <span id="splashLogoPlaceholder" class="logo-placeholder">✎</span>
+      <input type="file" accept="image/*" id="logoInput" hidden>
+    </label>
+    <span class="logo-hint">اضغط على الأيقونة لرفع لوجوك</span>
+
+    <h1 class="splash-title">انجز تصميمك</h1>
+    <h2 class="splash-title-en">Engez Tasmemk</h2>
+
+    <p class="splash-tagline">ليه تضيع وقتك تبحث عن مصمم؟<br>احنا بنصمملك وندّيك تصميمك جاهز في أقل وقت.</p>
+    <p class="splash-tagline-en">Why waste time searching for a designer?<br>We design it for you, ready in no time.</p>
+
+    <button class="btn btn-primary splash-start" id="splashStart">ابدأ الآن — Get Started</button>
+  </div>
+</div>
+
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark-mini">
+        <img id="headerLogoImg" class="logo-img hidden" alt="اللوجو">
+        <span id="headerLogoPlaceholder">✎</span>
+      </span>
+      <span class="logo-text">انجز تصميمك</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#services">الخدمات</a>
+      <a href="#gallery">شغلنا</a>
+      <a href="#how">إزاي تطلب</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a class="btn btn-whatsapp nav-cta" id="navWhatsapp" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.08L2 22l5.08-1.33A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.4-1.18l-.32-.19-3.02.79.8-2.94-.2-.3A7.94 7.94 0 014 12c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8z"/></svg>
+      واتساب
+    </a>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="eyebrow">بترد بسرعة — تصميمك جاهز من يوم لـ 3 أيام</span>
+    <h1>ليه تضيع وقتك تبحث عن مصمم؟<br>احنا بنصمملك تصميمك جاهز في أقل وقت</h1>
+    <p class="hero-sub-en">Why waste time searching for a designer? We'll get your design ready in no time.</p>
+    <div class="hero-ctas">
+      <a href="#services" class="btn btn-primary">شوف الخدمات والأسعار</a>
+      <a class="btn btn-whatsapp" id="heroWhatsapp" target="_blank" rel="noopener">اطلب تصميمك دلوقتي</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Services grouped ===== -->
+<section class="services" id="services">
+  <div class="section-head">
+    <h2>خدماتنا</h2>
+    <span class="section-note">الأسعار تقريبية وبتختلف حسب تفاصيل الشغل — هتاخد سعر نهائي بعد ما نتكلم</span>
+  </div>
+  <div id="serviceGroups"><!-- populated by JS: grouped sections --></div>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section class="gallery" id="gallery">
+  <div class="section-head">
+    <h2>عينة من شغلنا</h2>
+    <span class="section-note">// المعرض ده بيتحدث باستمرار بآخر التصميمات</span>
+  </div>
+  <div id="galleryGroups"><!-- populated by JS: 4 placeholders per service --></div>
+</section>
+
+<!-- ===== How to order ===== -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="how-step">
+      <span class="step-num">1</span>
+      <h3>تراسلنا على واتساب</h3>
+      <p>تقولنا نوع التصميم اللي محتاجه وأي تفاصيل عندك (نص، صور، ألوان مفضّلة).</p>
+    </div>
+    <div class="how-step">
+      <span class="step-num">2</span>
+      <h3>نتفق على السعر والمدة</h3>
+      <p>هنبعتلك سعر نهائي وميعاد تسليم واضح قبل ما نبدأ في أي حاجة.</p>
+    </div>
+    <div class="how-step">
+      <span class="step-num">3</span>
+      <h3>تستلم ملفك جاهز</h3>
+      <p>ملف بجودة طباعة عالية، جاهز تاخده لأي مطبعة أو تستخدمه مباشرة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact / Footer ===== -->
+<footer class="site-footer" id="contact">
+  <div class="footer-inner">
+    <div>
+      <div class="logo-text footer-logo">انجز تصميمك</div>
+      <p>تصميم جرافيك ومونتاج فيديو — أونلاين، بنخدم كل المحافظات</p>
+    </div>
+    <div class="footer-links">
+      <a id="footerWhatsapp" target="_blank" rel="noopener">واتساب مباشر</a>
+      <a href="#services">الخدمات والأسعار</a>
+    </div>
+  </div>
+  <p class="footer-note">© 2026 انجز تصميمك.</p>
+</footer>
+
+<!-- ===== Floating WhatsApp button ===== -->
+<a class="floating-whatsapp" id="floatingWhatsapp" target="_blank" rel="noopener" aria-label="راسلنا على واتساب">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.08L2 22l5.08-1.33A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.4-1.18l-.32-.19-3.02.79.8-2.94-.2-.3A7.94 7.94 0 014 12c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8z"/></svg>
+</a>
+
+<script src="services.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

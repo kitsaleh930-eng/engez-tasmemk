@@ -1,0 +1,164 @@
+/* ==========================================================
+   انجز تصميمك — Design tokens
+   ========================================================== */
+:root{
+  --blue:        #0B1F4A;
+  --blue-dark:   #060F2E;
+  --blue-panel:  #12295E;
+  --pink:        #FF4D94;
+  --pink-dark:   #E63983;
+  --white:       #FFFFFF;
+  --ink-soft:    #B9C6E6;
+
+  --font-display: 'Baloo Bhaijaan 2', sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius: 10px;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--blue);
+  color:var(--white);
+  font-family:var(--font-body);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{ color:inherit; text-decoration:none; }
+:focus-visible{ outline:2px solid var(--pink); outline-offset:2px; }
+h1,h2,h3{ font-family:var(--font-display); font-weight:700; color:var(--white); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+}
+
+.hidden{ display:none !important; }
+
+/* ================= Buttons ================= */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:14px 26px; border-radius:var(--radius); border:none; cursor:pointer;
+  font-family:var(--font-body); font-weight:600; font-size:15px; transition:transform .15s ease, filter .2s ease;
+}
+.btn:active{ transform:scale(0.97); }
+.btn-primary{ background:var(--pink); color:#fff; }
+.btn-primary:hover{ background:var(--pink-dark); }
+.btn-whatsapp{ background:#20B858; color:#fff; }
+.btn-whatsapp:hover{ filter:brightness(1.08); }
+
+/* ================= Logo upload (shared: splash + header) ================= */
+.logo-img{ width:100%; height:100%; object-fit:contain; border-radius:50%; }
+.logo-upload{
+  width:84px; height:84px; border-radius:50%; background:var(--blue-panel);
+  border:2px dashed var(--pink); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; margin:0 auto 10px; overflow:hidden;
+}
+.logo-placeholder{ font-size:30px; color:var(--pink); }
+.logo-hint{ display:block; font-size:11px; color:var(--ink-soft); margin-bottom:22px; font-family:var(--font-mono); }
+
+/* ================= Splash screen ================= */
+.splash{
+  position:fixed; inset:0; z-index:200; background:radial-gradient(circle at 50% 20%, var(--blue-panel), var(--blue-dark));
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  transition:opacity .35s ease, visibility .35s ease;
+}
+.splash.dismissed{ opacity:0; visibility:hidden; pointer-events:none; }
+.splash-inner{ max-width:420px; padding:32px 24px; }
+.splash-title{ font-size:32px; margin-bottom:2px; }
+.splash-title-en{ font-family:var(--font-display); font-size:16px; font-weight:500; color:var(--ink-soft); letter-spacing:1px; margin-bottom:20px; }
+.splash-tagline{ font-size:15px; margin-bottom:6px; }
+.splash-tagline-en{ font-size:12px; color:var(--ink-soft); margin-bottom:26px; }
+.splash-start{ font-size:15px; }
+
+/* ================= Header ================= */
+.site-header{ position:sticky; top:0; z-index:40; background:rgba(18,60,134,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--blue-panel); }
+.header-inner{ max-width:1120px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.logo{ display:flex; align-items:center; gap:10px; }
+.logo-mark-mini{ width:32px; height:32px; border-radius:50%; background:var(--blue-panel); border:1.5px dashed var(--pink); display:flex; align-items:center; justify-content:center; font-size:14px; color:var(--pink); overflow:hidden; }
+.logo-text{ font-family:var(--font-display); font-size:19px; font-weight:700; }
+.main-nav{ display:flex; gap:26px; font-weight:600; font-size:14px; }
+.main-nav a:hover{ color:var(--pink); }
+.nav-cta{ padding:9px 16px; font-size:13px; }
+
+/* ================= Hero ================= */
+.hero{ max-width:1120px; margin:0 auto; padding:70px 24px 56px; text-align:center; }
+.hero-inner{ max-width:680px; margin:0 auto; }
+.eyebrow{ display:inline-block; font-family:var(--font-mono); font-size:12px; letter-spacing:.5px; color:var(--pink); border:1px dashed var(--pink); padding:5px 14px; border-radius:20px; margin-bottom:22px; }
+.hero h1{ font-size:32px; line-height:1.4; margin-bottom:12px; }
+.hero-sub-en{ color:var(--ink-soft); font-size:14px; margin-bottom:30px; }
+.hero-ctas{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+/* ================= Services (grouped) ================= */
+.services{ max-width:1120px; margin:0 auto; padding:20px 24px 70px; }
+.section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:26px; border-bottom:1px solid var(--blue-panel); padding-bottom:14px; flex-wrap:wrap; }
+.section-head h2{ font-size:26px; }
+.section-note{ font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); }
+
+.service-group{ margin-bottom:36px; }
+.group-title{ display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:18px; margin-bottom:16px; color:var(--pink); }
+.group-title .group-title-en{ font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); font-weight:400; }
+
+.service-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:16px; }
+.service-card{
+  background:var(--blue-panel); border:1.5px solid transparent; border-radius:var(--radius);
+  padding:18px; display:flex; flex-direction:column; gap:10px; transition:border-color .18s ease, transform .18s ease;
+}
+.service-card:hover{ border-color:var(--pink); transform:translateY(-3px); }
+.service-icon-badge{ width:44px; height:44px; border-radius:12px; background:rgba(255,77,148,.15); display:flex; align-items:center; justify-content:center; }
+.service-icon-badge svg{ width:24px; height:24px; color:var(--pink); }
+.service-name{ font-family:var(--font-display); font-size:16px; }
+.service-name-en{ font-family:var(--font-mono); font-size:10px; color:var(--ink-soft); }
+.service-desc{ font-size:12.5px; color:var(--ink-soft); flex:1; }
+.service-row{ display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px dashed rgba(255,255,255,.15); }
+.service-price{ font-family:var(--font-mono); font-size:14px; color:var(--pink); }
+.service-order{ background:var(--pink); color:#fff; border:none; border-radius:20px; padding:7px 14px; font-size:12px; font-weight:600; cursor:pointer; }
+.service-order:hover{ background:var(--pink-dark); }
+
+/* ================= Gallery ================= */
+.gallery{ max-width:1120px; margin:0 auto; padding:20px 24px 70px; }
+.gallery-group{ margin-bottom:32px; }
+.gallery-group-title{ display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:16px; margin-bottom:14px; color:var(--pink); }
+.gallery-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:14px; }
+.gallery-item{ aspect-ratio:1/1; border-radius:var(--radius); overflow:hidden; }
+.gallery-item img{ width:100%; height:100%; object-fit:cover; display:block; }
+.gallery-placeholder{
+  aspect-ratio:1/1; border-radius:var(--radius); border:1.5px dashed var(--blue-panel);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  color:var(--ink-soft); font-size:12px; text-align:center; padding:12px; background:rgba(255,255,255,.03);
+}
+.gallery-placeholder .ph-icon{ font-size:26px; opacity:.7; }
+
+/* ================= How it works ================= */
+.how{ background:var(--blue-dark); padding:60px 24px; }
+.how-inner{ max-width:960px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+.step-num{
+  width:34px; height:34px; border-radius:50%; background:var(--pink); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); margin-bottom:12px;
+}
+.how-step h3{ font-size:17px; margin-bottom:6px; }
+.how-step p{ color:var(--ink-soft); font-size:13px; }
+
+/* ================= Footer ================= */
+.site-footer{ padding:40px 24px 90px; max-width:1120px; margin:0 auto; }
+.footer-inner{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px; border-bottom:1px solid var(--blue-panel); padding-bottom:24px; }
+.footer-logo{ font-size:20px; margin-bottom:6px; }
+.footer-links{ display:flex; flex-direction:column; gap:8px; font-size:13px; }
+.footer-links a:hover{ color:var(--pink); }
+.footer-note{ font-size:12px; color:var(--ink-soft); text-align:center; padding-top:16px; }
+
+/* ================= Floating WhatsApp ================= */
+.floating-whatsapp{
+  position:fixed; bottom:22px; left:22px; width:56px; height:56px; border-radius:50%;
+  background:#20B858; color:#fff; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 22px -8px rgba(0,0,0,.5); z-index:60; transition:transform .18s ease;
+}
+.floating-whatsapp:hover{ transform:scale(1.08); }
+
+/* ================= Responsive ================= */
+@media (max-width:760px){
+  .main-nav{ display:none; }
+  .hero h1{ font-size:26px; }
+  .how-inner{ grid-template-columns:1fr; gap:24px; }
+}
